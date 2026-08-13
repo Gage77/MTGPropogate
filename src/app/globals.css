@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0b0b0f;
+  --surface: #14141b;
+  --surface-2: #1c1c26;
+  --border: #2a2a37;
+  --text: #ecedf1;
+  --text-dim: #9497a3;
+  --accent: #d4af37;
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+body {
+  background-image:
+    radial-gradient(1200px 600px at 20% -10%, rgba(212, 175, 55, 0.08), transparent 60%),
+    radial-gradient(900px 500px at 100% 10%, rgba(14, 104, 171, 0.08), transparent 60%);
+  background-attachment: fixed;
+}
+
+.card-frame {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.875rem;
+  transition: transform 0.05s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: #22222f;
+  border-color: #3a3a4a;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #c9a13a 0%, #a3822b 100%);
+  border-color: #8f7228;
+  color: #1a1200;
+  font-weight: 600;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #d6ac41 0%, #b08e2f 100%);
+  border-color: #a3822b;
+}
+
+.dashed-drop {
+  border: 2px dashed var(--border);
+  border-radius: 16px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.dashed-drop.dragging {
+  border-color: var(--accent);
+  background: rgba(212, 175, 55, 0.06);
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #1c1c26 0%, #2a2a37 40%, #1c1c26 80%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
